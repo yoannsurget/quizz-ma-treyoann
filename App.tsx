@@ -1,8 +1,7 @@
-
 import React, { useState, useCallback } from 'react';
 import { GameState, Question } from './types';
-import { generateQuiz } from './services/geminiService';
-import HomeScreen from './components/HomeScreen';
+// import { generateQuiz } from './services/geminiService';
+// import HomeScreen from './components/HomeScreen';
 import QuizScreen from './components/QuizScreen';
 import ResultsScreen from './components/ResultsScreen';
 import Header from './components/Header';
@@ -16,25 +15,35 @@ const App: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>('');
 
+  // Fonction remplacée pour éviter l'appel à generateQuiz (fichier manquant)
   const handleStartQuiz = useCallback(async (category: string) => {
     setGameState(GameState.Loading);
     setError(null);
     setSelectedCategory(category);
-    try {
-      const newQuestions = await generateQuiz(category);
-      if (newQuestions.length > 0) {
-        setQuestions(newQuestions);
-        setCurrentQuestionIndex(0);
-        setScore(0);
-        setGameState(GameState.Quiz);
-      } else {
-        throw new Error("Le quiz n'a pas pu être généré. Veuillez réessayer.");
-      }
-    } catch (err) {
-      console.error(err);
-      setError(err instanceof Error ? err.message : 'Une erreur inconnue est survenue.');
-      setGameState(GameState.Home);
-    }
+
+    // Simulation de génération de quiz statique
+    const newQuestions: Question[] = [
+      {
+        questionText: "Quel est le symbole chimique de l’eau ?",
+        options: ["O₂", "H₂O", "CO₂", "HO"],
+        correctAnswer: "H₂O",
+      },
+      {
+        questionText: "Combien y a-t-il de continents sur Terre ?",
+        options: ["5", "6", "7", "8"],
+        correctAnswer: "7",
+      },
+      {
+        questionText: "Quelle planète est la plus proche du Soleil ?",
+        options: ["Vénus", "Terre", "Mercure", "Mars"],
+        correctAnswer: "Mercure",
+      },
+    ];
+
+    setQuestions(newQuestions);
+    setCurrentQuestionIndex(0);
+    setScore(0);
+    setGameState(GameState.Quiz);
   }, []);
 
   const handleAnswer = useCallback((isCorrect: boolean) => {
@@ -87,7 +96,19 @@ const App: React.FC = () => {
         );
       case GameState.Home:
       default:
-        return <HomeScreen onStartQuiz={handleStartQuiz} error={error} />;
+        // Remplacement de HomeScreen par un écran de démarrage minimal
+        return (
+          <div className="text-center space-y-4">
+            <h1 className="text-2xl font-bold text-gray-800">Bienvenue sur le Quiz CE2</h1>
+            {error && <p className="text-red-500">{error}</p>}
+            <button
+              onClick={() => handleStartQuiz('Général')}
+              className="bg-blue-600 text-white px-6 py-2 rounded-lg shadow hover:bg-blue-700 transition"
+            >
+              Commencer le quiz
+            </button>
+          </div>
+        );
     }
   };
 
