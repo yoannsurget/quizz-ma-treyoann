@@ -1,0 +1,5 @@
+{
+  "name": "Quiz CE2 - Nouvelle-Calédonie",
+  "description": "Une application de quiz ludique pour les élèves de CE2, basée sur le programme scolaire de Nouvelle-Calédonie. Génère des questions avec des explications adaptées aux enfants.",
+  "requestFramePermissions": []
+}
